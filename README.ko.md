@@ -12,7 +12,7 @@ GPU-initiated 스택에서는 GPU 커널이 NIC에 직접 요청을 올리므로
 ## 요약
 
 - **NVIDIA 라이브러리 문제 네 건 발견과 보고.** NVSHMEM의 CPU 프록시가 doorbell record 주소를 잘못 계산해 장애 뒤 application이
-  멈추는 문제([NVIDIA/nvshmem#117](https://github.com/NVIDIA/nvshmem/issues/117), NVIDIA 내부 수정 완료), release 빌드가 오류
+  멈추는 문제([NVIDIA/nvshmem#117](https://github.com/NVIDIA/nvshmem/issues/117), NVIDIA가 release 3.9.1에서 수정), release 빌드가 오류
   완료를 버리는 문제([#120](https://github.com/NVIDIA/nvshmem/issues/120)), NCCL GIN에서 실패한 put이 device 코드에 보이지 않는
   문제([NVIDIA/nccl#2483](https://github.com/NVIDIA/nccl/issues/2483)), 지원하지 않는 설정값을 받아 멈추는
   문제([#2480](https://github.com/NVIDIA/nccl/issues/2480)).

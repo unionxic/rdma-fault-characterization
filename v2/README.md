@@ -41,7 +41,7 @@ git clone https://github.com/NVIDIA/nvshmem && cd nvshmem && git checkout 270759
 
 | 이슈 | 증상 | 고친 내용 |
 |---|---|---|
-| [NVIDIA/nvshmem#117](https://github.com/NVIDIA/nvshmem/issues/117) | CPU 프록시가 doorbell record의 틀린 word에 기록, 장애 뒤 오류 CQE가 생기지 않고 `nvshmem_quiet()` 정지 | 주소 계산 2줄. upstream 수정은 devel 브랜치에만 있고 release 3.8.0에는 없음. 장애를 넣어 확인하지는 않음 |
+| [NVIDIA/nvshmem#117](https://github.com/NVIDIA/nvshmem/issues/117) | CPU 프록시가 doorbell record의 틀린 word에 기록, 장애 뒤 오류 CQE가 생기지 않고 `nvshmem_quiet()` 정지 | 주소 계산 2줄. upstream 수정은 release 3.9.1에 포함. 장애를 넣어 확인하지는 않음 |
 | [NVIDIA/nvshmem#120](https://github.com/NVIDIA/nvshmem/issues/120) | release 빌드가 오류 CQE를 읽고 버림. quiet는 정상 반환, fetch는 틀린 값 | GPU 코드의 첫 오류 기록, host가 원인을 출력하고 중단(기본). `NVSHMEM_IBGDA_ABORT_ON_OP_ERROR=0`이면 계속 실행하며 application이 `nvshmemx_get_op_error()`로 조회 |
 | [NVIDIA/nccl#2483](https://github.com/NVIDIA/nccl/issues/2483) | GIN GDAKI에서 실패한 put을 device 코드가 알 수 없고 대기가 끝나지 않음. host는 10 s 조회에서 한 번만 확인 | 첫 오류를 CQ에 기록, 반환값이 있는 flush와 wait의 `ncclRemoteError` 반환, host 경고에 원인 출력(조회 간격 기본 10 s → 1 s). CQ 방식 3가지 모두 |
 | [NVIDIA/nccl#2480](https://github.com/NVIDIA/nccl/issues/2480) | `NCCL_GIN_GDAKI_NIC_HANDLER=6`이 init을 통과한 뒤 조용히 정지 | 지원하지 않는 값을 경고와 함께 거절. upstream 수정은 dev 브랜치 |
