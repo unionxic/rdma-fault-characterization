@@ -30,7 +30,7 @@ Four defects were found in NVIDIA's GPU communication libraries and reported ups
 
 | Issue | Problem | Upstream status |
 |---|---|---|
-| [NVIDIA/nvshmem#117](https://github.com/NVIDIA/nvshmem/issues/117) | The IBGDA CPU proxy writes to the wrong word of the doorbell record. After a fault no error completion is generated and `nvshmem_quiet()` hangs | Fixed by NVIDIA on the devel branch (not in release 3.8.0) |
+| [NVIDIA/nvshmem#117](https://github.com/NVIDIA/nvshmem/issues/117) | The IBGDA CPU proxy writes to the wrong word of the doorbell record. After a fault no error completion is generated and `nvshmem_quiet()` hangs | Fixed by NVIDIA in release 3.9.1 |
 | [NVIDIA/nvshmem#120](https://github.com/NVIDIA/nvshmem/issues/120) | Release builds read error completions and drop them. `nvshmem_quiet()` returns normally and fetches return wrong values | Open. Fix proposed in [NVIDIA/nvshmem#127](https://github.com/NVIDIA/nvshmem/pull/127) |
 | [NVIDIA/nccl#2480](https://github.com/NVIDIA/nccl/issues/2480) | `NCCL_GIN_GDAKI_NIC_HANDLER=6` passes init and then stalls silently | Fixed by NVIDIA on the dev branch |
 | [NVIDIA/nccl#2483](https://github.com/NVIDIA/nccl/issues/2483) | A failed GIN put is invisible to device code and the wait never ends | Open. Fix proposed in [NVIDIA/nccl#2500](https://github.com/NVIDIA/nccl/pull/2500) |
