@@ -1,0 +1,230 @@
+391-time-N-1048576-k0      n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 1)
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['0']
+  us median [min-max]: issue 283 [276-285] detect 0 [0-0] disc 0 [0-0] snap 0 [0-0] resend 0 [0-0] bad_to_end 0 [0-0] total 12176 [12147-12199] quiet_all 10 [9-11]
+391-time-N-65536-k0        n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 2)
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['0']
+  us median [min-max]: issue 282 [278-284] detect 0 [0-0] disc 0 [0-0] snap 0 [0-0] resend 0 [0-0] bad_to_end 0 [0-0] total 790 [788-793] quiet_all 10 [10-11]
+bu-time-N-1048576-k0       n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['0']
+  us median [min-max]: issue 283 [278-285] detect 0 [0-0] disc 0 [0-0] snap 0 [0-0] resend 0 [0-0] bad_to_end 0 [0-0] total 12173 [12147-12198] quiet_all 12 [11-12]
+bu-time-N-65536-k0         n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 1)
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['0']
+  us median [min-max]: issue 283 [274-285] detect 0 [0-0] disc 0 [0-0] snap 0 [0-0] resend 0 [0-0] bad_to_end 0 [0-0] total 790 [788-794] quiet_all 12 [11-12]
+q-chk-F-1048576-k1         n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 1)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  committed_before==k: 30 (values {'1': 30})  delivered_after: {'0': 30}  resent_blocks: {'63': 30}
+  snapshot sums: ok=30 old=1890 ver_set_data_not_new=0 data_without_ver=0 other=0
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=690 weird=0
+  default_qp_get==2: 30  resent_bytes=['66060288']
+  us median [min-max]: issue 272 [268-274] detect 4825 [4469-5422] disc 18 [16-18] snap 17901 [17445-18249] resend 12211 [12039-12228] bad_to_end 17054 [16700-17507] total 17073 [16719-17527] quiet_all 14 [14-15]
+q-chk-F-1048576-k32        n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 2)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  committed_before==k: 30 (values {'32': 30})  delivered_after: {'0': 30}  resent_blocks: {'32': 30}
+  snapshot sums: ok=960 old=960 ver_set_data_not_new=0 data_without_ver=0 other=0
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=510 weird=0
+  default_qp_get==2: 30  resent_bytes=['33554432']
+  us median [min-max]: issue 280 [276-282] detect 8721 [8569-9137] disc 18 [17-20] snap 18258 [17809-18420] resend 7837 [7823-7859] bad_to_end 16573 [16421-17011] total 16724 [16571-17160] quiet_all 15 [14-15]
+q-chk-F-1048576-k63        n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 2)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  committed_before==k: 30 (values {'63': 30})  delivered_after: {'0': 30}  resent_blocks: {'1': 30}
+  snapshot sums: ok=1890 old=30 ver_set_data_not_new=0 data_without_ver=0 other=0
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=566 weird=0
+  default_qp_get==2: 30  resent_bytes=['1048576']
+  us median [min-max]: issue 287 [283-290] detect 13473 [12952-14114] disc 18 [17-20] snap 17754 [17377-18243] resend 217 [216-219] bad_to_end 13709 [13187-14349] total 13992 [13470-14634] quiet_all 11 [11-12]
+q-chk-F-65536-k1           n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  committed_before==k: 30 (values {'1': 30})  delivered_after: {'0': 30}  resent_blocks: {'63': 30}
+  snapshot sums: ok=30 old=1890 ver_set_data_not_new=0 data_without_ver=0 other=0
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=171 weird=0
+  default_qp_get==2: 30  resent_bytes=['4128768']
+  us median [min-max]: issue 272 [268-274] detect 4647 [4413-8693] disc 16 [15-17] snap 990 [985-994] resend 2646 [775-3062] bad_to_end 7696 [5207-9485] total 7715 [5226-9504] quiet_all 12 [11-2308]
+q-chk-F-65536-k32          n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 1)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  committed_before==k: 30 (values {'32': 30})  delivered_after: {'0': 30}  resent_blocks: {'32': 30}
+  snapshot sums: ok=960 old=960 ver_set_data_not_new=0 data_without_ver=0 other=0
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['2097152']
+  us median [min-max]: issue 280 [276-283] detect 4191 [4184-4195] disc 17 [16-18] snap 991 [985-994] resend 404 [402-406] bad_to_end 4613 [4606-4618] total 4764 [4756-4769] quiet_all 11 [11-12]
+q-chk-F-65536-k63          n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 2)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  committed_before==k: 30 (values {'63': 30})  delivered_after: {'0': 30}  resent_blocks: {'1': 30}
+  snapshot sums: ok=1890 old=30 ver_set_data_not_new=0 data_without_ver=0 other=0
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['65536']
+  us median [min-max]: issue 287 [284-290] detect 4058 [4055-4065] disc 17 [16-18] snap 991 [987-994] resend 35 [34-35] bad_to_end 4110 [4107-4118] total 4394 [4389-4401] quiet_all 11 [11-12]
+q-chk-N-1048576-k0         n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 1)
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=598 weird=0
+  default_qp_get==2: 30  resent_bytes=['0']
+  us median [min-max]: issue 281 [276-283] detect 0 [0-0] disc 0 [0-0] snap 0 [0-0] resend 0 [0-0] bad_to_end 0 [0-0] total 13104 [13095-13110] quiet_all 14 [14-15]
+q-chk-N-65536-k0           n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 1)
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['0']
+  us median [min-max]: issue 280 [276-284] detect 0 [0-0] disc 0 [0-0] snap 0 [0-0] resend 0 [0-0] bad_to_end 0 [0-0] total 790 [788-793] quiet_all 12 [11-12]
+q-chk-W-1048576-k1         n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  resent_blocks: {'64': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=561 weird=0
+  default_qp_get==2: 30  resent_bytes=['67108864']
+  us median [min-max]: issue 272 [268-274] detect 4321 [4315-8693] disc 0 [0-0] snap 0 [0-0] resend 13113 [13055-13118] bad_to_end 17434 [17425-21805] total 17453 [17444-21824] quiet_all 15 [14-15]
+q-chk-W-1048576-k32        n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 3)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  resent_blocks: {'64': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=697 weird=0
+  default_qp_get==2: 30  resent_bytes=['67108864']
+  us median [min-max]: issue 280 [276-283] detect 8715 [8570-12943] disc 0 [0-0] snap 0 [0-0] resend 13022 [12552-13113] bad_to_end 21684 [21674-26052] total 21836 [21824-26201] quiet_all 15 [14-15]
+q-chk-W-1048576-k63        n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  resent_blocks: {'64': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=586 weird=0
+  default_qp_get==2: 30  resent_bytes=['67108864']
+  us median [min-max]: issue 287 [283-290] detect 13484 [13063-17191] disc 0 [0-0] snap 0 [0-0] resend 12458 [12138-13112] bad_to_end 25934 [25922-30303] total 26216 [26202-30584] quiet_all 15 [14-15]
+q-chk-W-65536-k1           n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  resent_blocks: {'64': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['4194304']
+  us median [min-max]: issue 271 [268-274] detect 4317 [4312-4322] disc 0 [0-0] snap 0 [0-0] resend 771 [768-773] bad_to_end 5088 [5083-5095] total 5107 [5102-5114] quiet_all 12 [11-12]
+q-chk-W-65536-k32          n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  resent_blocks: {'64': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['4194304']
+  us median [min-max]: issue 281 [278-282] detect 4190 [4186-4194] disc 0 [0-0] snap 0 [0-0] resend 790 [788-793] bad_to_end 4981 [4976-4986] total 5132 [5125-5136] quiet_all 12 [11-13]
+q-chk-W-65536-k63          n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  resent_blocks: {'64': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=1920 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['4194304']
+  us median [min-max]: issue 287 [284-290] detect 4059 [4054-4066] disc 0 [0-0] snap 0 [0-0] resend 790 [788-794] bad_to_end 4849 [4846-4855] total 5131 [5127-5137] quiet_all 12 [11-12]
+q-time-F-1048576-k1        n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 1)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  committed_before==k: 30 (values {'1': 30})  delivered_after: {'0': 30}  resent_blocks: {'63': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['66060288']
+  us median [min-max]: issue 271 [267-274] detect 3993 [3745-4806] disc 16 [14-17] snap 0 [0-0] resend 11975 [11937-12003] bad_to_end 15989 [15703-16807] total 16007 [15720-16824] quiet_all 12 [11-12]
+q-time-F-1048576-k32       n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  committed_before==k: 30 (values {'32': 30})  delivered_after: {'0': 30}  resent_blocks: {'32': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['33554432']
+  us median [min-max]: issue 278 [273-282] detect 8691 [8516-9219] disc 16 [15-17] snap 0 [0-0] resend 6083 [6043-6104] bad_to_end 14791 [14601-15315] total 14941 [14749-15463] quiet_all 12 [11-12]
+q-time-F-1048576-k63       n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  committed_before==k: 30 (values {'63': 30})  delivered_after: {'0': 30}  resent_blocks: {'1': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['1048576']
+  us median [min-max]: issue 286 [282-289] detect 13490 [13290-17512] disc 16 [15-17] snap 0 [0-0] resend 167 [165-168] bad_to_end 13679 [13478-17701] total 13959 [13755-17979] quiet_all 11 [10-12]
+q-time-F-65536-k1          n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  committed_before==k: 30 (values {'1': 30})  delivered_after: {'0': 30}  resent_blocks: {'63': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['4128768']
+  us median [min-max]: issue 271 [267-273] detect 3732 [3566-7497] disc 14 [14-15] snap 0 [0-0] resend 735 [733-737] bad_to_end 4488 [4320-8252] total 4505 [4338-8270] quiet_all 12 [11-12]
+q-time-F-65536-k32         n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  committed_before==k: 30 (values {'32': 30})  delivered_after: {'0': 30}  resent_blocks: {'32': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['2097152']
+  us median [min-max]: issue 278 [274-282] detect 2972 [2790-3373] disc 15 [14-16] snap 0 [0-0] resend 364 [362-366] bad_to_end 3356 [3175-3757] total 3506 [3325-3907] quiet_all 11 [11-12]
+q-time-F-65536-k63         n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  committed_before==k: 30 (values {'63': 30})  delivered_after: {'0': 30}  resent_blocks: {'1': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['65536']
+  us median [min-max]: issue 286 [282-289] detect 2232 [2036-2717] disc 15 [15-16] snap 0 [0-0] resend 28 [27-29] bad_to_end 2280 [2084-2766] total 2561 [2363-3050] quiet_all 11 [10-11]
+q-time-N-1048576-k0        n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 1)
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['0']
+  us median [min-max]: issue 280 [274-283] detect 0 [0-0] disc 0 [0-0] snap 0 [0-0] resend 0 [0-0] bad_to_end 0 [0-0] total 12180 [12129-12198] quiet_all 12 [11-12]
+q-time-N-65536-k0          n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['0']
+  us median [min-max]: issue 278 [274-283] detect 0 [0-0] disc 0 [0-0] snap 0 [0-0] resend 0 [0-0] bad_to_end 0 [0-0] total 789 [786-792] quiet_all 12 [11-12]
+q-time-W-1048576-k1        n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  resent_blocks: {'64': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['67108864']
+  us median [min-max]: issue 271 [267-273] detect 3890 [3614-8137] disc 0 [0-0] snap 0 [0-0] resend 12174 [12135-12197] bad_to_end 16072 [15774-20284] total 16090 [15791-20302] quiet_all 12 [11-12]
+q-time-W-1048576-k32       n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 1)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  resent_blocks: {'64': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['67108864']
+  us median [min-max]: issue 278 [274-282] detect 8671 [8439-12816] disc 0 [0-0] snap 0 [0-0] resend 12168 [12111-12193] bad_to_end 20829 [20621-24973] total 20978 [20772-25122] quiet_all 12 [11-12]
+q-time-W-1048576-k63       n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 1)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  resent_blocks: {'64': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['67108864']
+  us median [min-max]: issue 286 [281-288] detect 13440 [13292-17225] disc 0 [0-0] snap 0 [0-0] resend 12170 [12138-12192] bad_to_end 25610 [25457-29379] total 25892 [25738-29659] quiet_all 12 [11-12]
+q-time-W-65536-k1          n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 0)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  resent_blocks: {'64': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['4194304']
+  us median [min-max]: issue 271 [267-274] detect 3631 [3439-4147] disc 0 [0-0] snap 0 [0-0] resend 746 [744-748] bad_to_end 4377 [4184-4895] total 4394 [4200-4912] quiet_all 12 [11-13]
+q-time-W-65536-k32         n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 1)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  resent_blocks: {'64': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['4194304']
+  us median [min-max]: issue 278 [276-282] detect 2927 [2686-3446] disc 0 [0-0] snap 0 [0-0] resend 785 [783-788] bad_to_end 3712 [3471-4231] total 3863 [3622-4380] quiet_all 12 [11-13]
+q-time-W-65536-k63         n=30 end_to_end_ok=30 (runs without a TRIAL line, not counted: 1)
+  detected(dev_class>0)=30 dev(class,synd,vendor)={('1', '0', '0'): 30} host(class,synd,vendor)={('-1', '0', '0'): 30} dev_wqe={'0': 30}
+  detected_after_issue_nonzero=0 dev_qpn==host_qpn: 30
+  psn(acked,next)={'none': 30}
+  resent_blocks: {'64': 30}
+  final: bad_blocks=0 bad_versions=0 bad_words=0 | reader: accepted=0 violations=0 max_bad=0 hot=0 weird=0
+  default_qp_get==2: 30  resent_bytes=['4194304']
+  us median [min-max]: issue 286 [283-290] detect 2217 [2033-2668] disc 0 [0-0] snap 0 [0-0] resend 783 [780-784] bad_to_end 3000 [2817-3452] total 3281 [3099-3738] quiet_all 12 [11-12]

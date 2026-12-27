@@ -1,0 +1,10 @@
+# run 1 bin=qpq_391 args=E 10000 pe0_rc=0 pe1_rc=0 lib=base391 
+EMPTY iters=10000 quiet_all_ns=12245.3 net_quiet_ns=8759.5 qp_quiet_B_twice_ns=6539.9 net_status=0
+# run 2 bin=qpq_391 args=E 10000 pe0_rc=0 pe1_rc=0 lib=base391 
+EMPTY iters=10000 quiet_all_ns=12232.6 net_quiet_ns=8719.1 qp_quiet_B_twice_ns=6538.2 net_status=0
+# run 3 bin=qpq_391 args=E 10000 pe0_rc=0 pe1_rc=0 lib=base391 
+EMPTY iters=10000 quiet_all_ns=12279.5 net_quiet_ns=8761.7 qp_quiet_B_twice_ns=6539.9 net_status=0
+# run 4 bin=qpq_391 args=E 10000 pe0_rc=0 pe1_rc=0 lib=base391 
+EMPTY iters=10000 quiet_all_ns=12279.5 net_quiet_ns=8759.5 qp_quiet_B_twice_ns=6538.5 net_status=0
+# run 5 bin=qpq_391 args=E 10000 pe0_rc=0 pe1_rc=0 lib=base391 
+EMPTY iters=10000 quiet_all_ns=12282.9 net_quiet_ns=8759.7 qp_quiet_B_twice_ns=6538.8 net_status=0

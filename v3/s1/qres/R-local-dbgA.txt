@@ -1,0 +1,6 @@
+# run 1 bin=qpq_dbg-A args=R 20 pe0_rc=4 pe1_rc=0 lib=block-unit 
+LAUNCH wall_ms=1798347480365.5
+QPERR rank=0 round=1 qps=5 wall_ms=1798347484564.3
+  ! ibgda_poll_cq failed with error=5.
+  ! ~/rdma-recovery/block-unit/nvshmem/src/device/../include/non_abi/device/pt-to-pt/ibgda_device.cuh:1733: unsigned long ibgda_quiet(nvshmemi_ibgda_device_qp *): block: [0,0,0], thread: [0,0,0] Assertion `likely(status == 0)` failed.
+  ! PE 1 done (no barrier: QPs to PE 1 failed)

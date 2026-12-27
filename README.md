@@ -65,6 +65,7 @@ environment below and are not general performance guarantees.
 
 | Path | Contents |
 |---|---|
+| [`v3/`](v3) | Follow-up in progress (2026-12): NVSHMEM v3.9.1-0 patches that make a per-QP quiet wait for its QP and return a failed QP as a status, with their tests (Korean) |
 | [`v2/`](v2) | Current work: diagnosis, death verdict and their evaluation |
 | [`v2/patches/`](v2/patches) | Patches against NCCL v2.32.6-1 and NVSHMEM v3.8.0-0 |
 | [`v2/repro/`](v2/repro) | Fault reproduction programs |
