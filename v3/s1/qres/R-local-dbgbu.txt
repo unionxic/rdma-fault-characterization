@@ -1,0 +1,15 @@
+# run 1 bin=qpq_dbg-bu args=R 20 pe0_rc=0 pe1_rc=0 lib=block-unit/nvshmem 
+LAUNCH wall_ms=1798349233677.8
+QPERR rank=0 round=1 qps=5 wall_ms=1798349237872.6
+RETRY rounds=31813 fail_quiet_ms=0.5 status=7 again_status=7 raw_op=0xd synd=0x5 vendor=0xf5 last_ok_us=131.1 max_ok_us=132.1 kernel_ms=4197
+  ! ibgda_poll_cq failed with error=5.
+# run 2 bin=qpq_dbg-bu args=R 20 pe0_rc=0 pe1_rc=0 lib=block-unit/nvshmem 
+LAUNCH wall_ms=1798349295255.7
+QPERR rank=0 round=1 qps=5 wall_ms=1798349299450.5
+RETRY rounds=31788 fail_quiet_ms=0.5 status=7 again_status=7 raw_op=0xd synd=0x5 vendor=0xf5 last_ok_us=131.1 max_ok_us=132.1 kernel_ms=4197
+  ! ibgda_poll_cq failed with error=5.
+# run 3 bin=qpq_dbg-bu args=R 20 pe0_rc=0 pe1_rc=0 lib=block-unit/nvshmem 
+LAUNCH wall_ms=1798349356837.1
+QPERR rank=0 round=1 qps=5 wall_ms=1798349361032.6
+RETRY rounds=31796 fail_quiet_ms=0.7 status=7 again_status=7 raw_op=0xd synd=0x5 vendor=0xf5 last_ok_us=131.1 max_ok_us=132.1 kernel_ms=4198
+  ! ibgda_poll_cq failed with error=5.

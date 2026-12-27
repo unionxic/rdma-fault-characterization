@@ -1,0 +1,10 @@
+# run 1 bin=qpq_B2 args=E 10000 pe0_rc=0 pe1_rc=0 lib=block-unit/nvshmem 
+EMPTY iters=10000 quiet_all_ns=14952.4 net_quiet_ns=10118.2 qp_quiet_B_twice_ns=8226.1 net_status=0
+# run 2 bin=qpq_B2 args=E 10000 pe0_rc=0 pe1_rc=0 lib=block-unit/nvshmem 
+EMPTY iters=10000 quiet_all_ns=15002.6 net_quiet_ns=10347.4 qp_quiet_B_twice_ns=8001.3 net_status=0
+# run 3 bin=qpq_B2 args=E 10000 pe0_rc=0 pe1_rc=0 lib=block-unit/nvshmem 
+EMPTY iters=10000 quiet_all_ns=14999.9 net_quiet_ns=10345.6 qp_quiet_B_twice_ns=7997.6 net_status=0
+# run 4 bin=qpq_B2 args=E 10000 pe0_rc=0 pe1_rc=0 lib=block-unit/nvshmem 
+EMPTY iters=10000 quiet_all_ns=15000.7 net_quiet_ns=10346.0 qp_quiet_B_twice_ns=7998.5 net_status=0
+# run 5 bin=qpq_B2 args=E 10000 pe0_rc=0 pe1_rc=0 lib=block-unit/nvshmem 
+EMPTY iters=10000 quiet_all_ns=14973.8 net_quiet_ns=10346.7 qp_quiet_B_twice_ns=7997.8 net_status=0

@@ -1,0 +1,157 @@
+diff --git a/src/include/non_abi/device/pt-to-pt/ibgda_device.cuh b/src/include/non_abi/device/pt-to-pt/ibgda_device.cuh
+index 0fdf6d2c..ccfecf96 100644
+--- a/src/include/non_abi/device/pt-to-pt/ibgda_device.cuh
++++ b/src/include/non_abi/device/pt-to-pt/ibgda_device.cuh
+@@ -1730,7 +1730,6 @@ ibgda_quiet(nvshmemi_ibgda_device_qp_t *qp) {
+         printf("ibgda_poll_cq failed with error=%d.\n", err);
+     }
+ #endif
+-    assert(likely(status == 0));
+     return prod_idx;
+ }
+ 
+@@ -3667,10 +3666,11 @@ __device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_ibgda_batch_rma_submit_pe
+ }
+ 
+ template <threadgroup_t SCOPE>
+-__device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_ibgda_qp_quiet(
++__device__ NVSHMEMI_DEVICE_ALWAYS_INLINE int nvshmemi_ibgda_qp_quiet(
+     bool enforce_cst, int pe_hint, nvshmemx_qp_handle_t *qp_handle, int num_qps) {
+     CONSTANT_ADDRESS_SPACE nvshmemi_ibgda_device_state_t *state = ibgda_get_state();
+     nvshmemi_ibgda_device_qp_t *qp;
++    int status = NVSHMEMX_SUCCESS;
+     int npes;
+     int start_pe;
+     uint32_t ndcis = state->num_shared_dcis + state->num_exclusive_dcis;
+@@ -3730,8 +3730,14 @@ __device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_ibgda_qp_quiet(
+                 qp = &state->globalmem.rcs[qp_handle[qp_idx] + pe_idx];
+             }
+             ibgda_quiet_with_cst(qp, enforce_cst);
++            // A failed QP flushes every later WQE with an error, so its CQE stays an error CQE.
++            if (ibgda_atomic_read(&((struct mlx5_cqe64 *)qp->tx_wq.cq->cqe)->op_own) >> 4 ==
++                MLX5_CQE_REQ_ERR) {
++                status = NVSHMEMX_ERROR_INTERNAL;
++            }
+         }
+     }
++    return status;
+ }
+ 
+ template <threadgroup_t SCOPE>
+diff --git a/src/include/non_abi/device/pt-to-pt/nvshmemi_transfer_api.cuh b/src/include/non_abi/device/pt-to-pt/nvshmemi_transfer_api.cuh
+index 9277da4f..d6c921ef 100644
+--- a/src/include/non_abi/device/pt-to-pt/nvshmemi_transfer_api.cuh
++++ b/src/include/non_abi/device/pt-to-pt/nvshmemi_transfer_api.cuh
+@@ -106,7 +106,7 @@ NVSHMEMI_TRANSFER_STATIC NVSHMEMI_TRANSFER_INLINE __device__ void nvshmemi_trans
+     nvshmemx_qp_handle_t qp_index = NVSHMEMX_QP_DEFAULT);
+ 
+ template <threadgroup_t SCOPE>
+-NVSHMEMI_TRANSFER_STATIC NVSHMEMI_TRANSFER_INLINE __device__ void nvshmemi_transfer_quiet(
++NVSHMEMI_TRANSFER_STATIC NVSHMEMI_TRANSFER_INLINE __device__ int nvshmemi_transfer_quiet(
+     bool use_membar, int pe = NVSHMEMX_PE_ALL, nvshmemx_qp_handle_t *qp_handle = NULL,
+     int num_qps = NVSHMEMX_QP_ALL);
+ 
+diff --git a/src/include/non_abi/device/pt-to-pt/nvshmemi_transfer_api_stubs.cuh b/src/include/non_abi/device/pt-to-pt/nvshmemi_transfer_api_stubs.cuh
+index 843225e1..e08064ed 100644
+--- a/src/include/non_abi/device/pt-to-pt/nvshmemi_transfer_api_stubs.cuh
++++ b/src/include/non_abi/device/pt-to-pt/nvshmemi_transfer_api_stubs.cuh
+@@ -73,9 +73,11 @@ __device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_transfer_amo_nonfetch(
+     nvshmemx_qp_handle_t /*qp_index*/ = NVSHMEMX_QP_DEFAULT) {}
+ 
+ template <threadgroup_t SCOPE>
+-__device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_transfer_quiet(
++__device__ NVSHMEMI_DEVICE_ALWAYS_INLINE int nvshmemi_transfer_quiet(
+     bool /*use_membar*/, int /*pe*/ = NVSHMEMX_PE_ALL, nvshmemx_qp_handle_t* /*qp_handle*/ = NULL,
+-    int /*num_qps*/ = NVSHMEMX_QP_ALL) {}
++    int /*num_qps*/ = NVSHMEMX_QP_ALL) {
++    return NVSHMEMX_SUCCESS;
++}
+ 
+ template <threadgroup_t SCOPE>
+ __device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_transfer_fence(
+diff --git a/src/include/non_abi/device/pt-to-pt/transfer_device.cuh.in b/src/include/non_abi/device/pt-to-pt/transfer_device.cuh.in
+index f0b105c5..71c41928 100644
+--- a/src/include/non_abi/device/pt-to-pt/transfer_device.cuh.in
++++ b/src/include/non_abi/device/pt-to-pt/transfer_device.cuh.in
+@@ -7,6 +7,7 @@
+ #define TRANSFER_DEVICE_CUH
+ 
+ #include "non_abi/c/nvshmem_build_options.h"
++#include "c_api/nvshmemx_status.h"
+ 
+ #if defined(NVSHMEM_BUILD_P2P_ONLY)
+ // P2P-only builds replace every nvshmemi_transfer_* call site with a P2P
+@@ -447,16 +448,17 @@ TRANSFER_REPT_FOR_STANDARD_AMO_TYPES(TRANSFER_DECL_AMO_NONFETCH);
+ TRANSFER_REPT_FOR_EXTENDED_AMO_TYPES(TRANSFER_DECL_AMO_NONFETCH);
+ 
+ template <threadgroup_t SCOPE>
+-NVSHMEMI_TRANSFER_STATIC NVSHMEMI_TRANSFER_INLINE __device__ void nvshmemi_transfer_quiet(
++NVSHMEMI_TRANSFER_STATIC NVSHMEMI_TRANSFER_INLINE __device__ int nvshmemi_transfer_quiet(
+     bool use_membar, int pe_hint, nvshmemx_qp_handle_t *qp_handle, int num_qps) {
+     // quiet_on_stream also shares this code path.
+     int myIdx = nvshmemi_thread_id_in_threadgroup<SCOPE>();
++    int status = NVSHMEMX_SUCCESS;
+     nvshmemi_transfer_submit_active_region<SCOPE>();
+ 
+     switch (nvshmemi_device_state_d.selected_device_transport) {
+ #ifdef NVSHMEM_IBGDA_SUPPORT
+         case NVSHMEMI_DEVICE_TRANSPORT_TYPE_IBGDA:
+-            nvshmemi_ibgda_qp_quiet<SCOPE>(true, pe_hint, qp_handle, num_qps);
++            status = nvshmemi_ibgda_qp_quiet<SCOPE>(true, pe_hint, qp_handle, num_qps);
+             if (use_membar) {
+                 if (!myIdx) {
+                     __threadfence_system();
+@@ -484,10 +486,11 @@ NVSHMEMI_TRANSFER_STATIC NVSHMEMI_TRANSFER_INLINE __device__ void nvshmemi_trans
+             break;
+     }
+     nvshmemi_threadgroup_sync<SCOPE>();
++    return status;
+ }
+ 
+-#define TRANSFER_DECL_QUIET(SCOPE)                           \
+-    template __device__ void nvshmemi_transfer_quiet<SCOPE>( \
++#define TRANSFER_DECL_QUIET(SCOPE)                          \
++    template __device__ int nvshmemi_transfer_quiet<SCOPE>( \
+         bool use_membar, int pe_hint, nvshmemx_qp_handle_t *qp_handle, int num_qps);
+ 
+ TRANSFER_REPT_FOR_ALL_SCOPES(TRANSFER_DECL_QUIET);
+diff --git a/src/include/non_abi/device/transport_specific/network.cuh b/src/include/non_abi/device/transport_specific/network.cuh
+index 1c6f8fee..a1130cef 100644
+--- a/src/include/non_abi/device/transport_specific/network.cuh
++++ b/src/include/non_abi/device/transport_specific/network.cuh
+@@ -151,18 +151,17 @@ struct route_backend<network_route> {
+ 
+     template <threadgroup Scope>
+     __device__ static NVSHMEMI_DEVICE_ALWAYS_INLINE int quiet() {
+-        drain<scope_traits<Scope>::internal>(drain_fence::system);
+-        return NVSHMEMX_SUCCESS;
++        return agree<Scope>(drain<scope_traits<Scope>::internal>(drain_fence::system));
+     }
+ 
+     template <threadgroup Scope>
+     __device__ static NVSHMEMI_DEVICE_ALWAYS_INLINE int flush() {
++        int status = NVSHMEMX_SUCCESS;
+         scope_sync<Scope>();
+         if (scope_leader<Scope>()) {
+-            drain<NVSHMEMI_THREADGROUP_THREAD>(drain_fence::none);
++            status = drain<NVSHMEMI_THREADGROUP_THREAD>(drain_fence::none);
+         }
+-        scope_sync<Scope>();
+-        return NVSHMEMX_SUCCESS;
++        return agree<Scope>(status);
+     }
+ 
+     template <threadgroup Scope>
+@@ -180,9 +179,10 @@ struct route_backend<network_route> {
+     enum class drain_fence { none, system };
+ 
+     template <threadgroup_t Scope>
+-    __device__ static NVSHMEMI_DEVICE_ALWAYS_INLINE void drain(drain_fence fence) {
++    __device__ static NVSHMEMI_DEVICE_ALWAYS_INLINE int drain(drain_fence fence) {
+         nvshmemx_qp_handle_t qp = NVSHMEMX_QP_DEFAULT;
+-        nvshmemi_transfer_quiet<Scope>(fence == drain_fence::system, NVSHMEMX_PE_ALL, &qp, 1);
++        return nvshmemi_transfer_quiet<Scope>(fence == drain_fence::system, NVSHMEMX_PE_ALL, &qp,
++                                              1);
+     }
+ };
+ 

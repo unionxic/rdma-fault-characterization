@@ -1,0 +1,30 @@
+# run 1 bin=qpq_391 args=D pe0_rc=0 pe1_rc=0 lib=
+STEP D_net_quiet_t0 s=0 threads=1 st_ok=1 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=1 t0_us=3090.4
+STEP D_net_quiet_t0_again s=1 threads=1 st_ok=1 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=1 t0_us=5.1
+STEP D_net_quiet_64thr s=2 threads=64 st_ok=64 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=64 t0_us=4.1
+STEP D_net_quiet_warp s=3 threads=64 st_ok=64 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=64 t0_us=6.1
+STEP D_net_quiet_block s=4 threads=64 st_ok=64 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=64 t0_us=7.2
+STEP D_net_flush_block s=5 threads=64 st_ok=64 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=64 t0_us=3.1
+STEP D_B_qp_quiet_t0 s=6 threads=1 st_ok=0 st_err=0 st_none=1 st_other=0 st0=-1 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=1 t0_us=4.1
+DFLT rc=0 raw_op=0xf synd=0xff vendor=0xff
+DFLT rc=1 raw_op=0xd synd=0x13 vendor=0x88
+# run 2 bin=qpq_391 args=D pe0_rc=0 pe1_rc=0 lib=
+STEP D_net_quiet_t0 s=0 threads=1 st_ok=1 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=1 t0_us=3362.8
+STEP D_net_quiet_t0_again s=1 threads=1 st_ok=1 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=1 t0_us=4.1
+STEP D_net_quiet_64thr s=2 threads=64 st_ok=64 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=64 t0_us=4.1
+STEP D_net_quiet_warp s=3 threads=64 st_ok=64 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=64 t0_us=6.1
+STEP D_net_quiet_block s=4 threads=64 st_ok=64 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=64 t0_us=5.1
+STEP D_net_flush_block s=5 threads=64 st_ok=64 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=64 t0_us=3.1
+STEP D_B_qp_quiet_t0 s=6 threads=1 st_ok=0 st_err=0 st_none=1 st_other=0 st0=-1 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=1 t0_us=4.1
+DFLT rc=0 raw_op=0xf synd=0xff vendor=0xff
+DFLT rc=1 raw_op=0xd synd=0x13 vendor=0x88
+# run 3 bin=qpq_391 args=D pe0_rc=0 pe1_rc=0 lib=
+STEP D_net_quiet_t0 s=0 threads=1 st_ok=1 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=1 t0_us=3131.4
+STEP D_net_quiet_t0_again s=1 threads=1 st_ok=1 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=1 t0_us=4.1
+STEP D_net_quiet_64thr s=2 threads=64 st_ok=64 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=64 t0_us=5.1
+STEP D_net_quiet_warp s=3 threads=64 st_ok=64 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=64 t0_us=6.1
+STEP D_net_quiet_block s=4 threads=64 st_ok=64 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=64 t0_us=5.1
+STEP D_net_flush_block s=5 threads=64 st_ok=64 st_err=0 st_none=0 st_other=0 st0=0 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=64 t0_us=4.1
+STEP D_B_qp_quiet_t0 s=6 threads=1 st_ok=0 st_err=0 st_none=1 st_other=0 st0=-1 raw0_op=0xf synd=0xff vendor=0xff wqe=65535 raw_err=0 raw_same=1 t0_us=3.1
+DFLT rc=0 raw_op=0xf synd=0xff vendor=0xff
+DFLT rc=1 raw_op=0xd synd=0x13 vendor=0x88

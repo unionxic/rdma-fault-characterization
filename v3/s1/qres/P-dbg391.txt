@@ -1,0 +1,2 @@
+# run 1 bin=qpq_dbg-391 args=P pe0_rc=4 pe1_rc=137 lib=
+  ! ~/rdma-recovery/block-unit/s1/src391/src/device/../include/non_abi/device/pt-to-pt/ibgda_device.cuh:2036: void ibgda_get_raddr_rkey(unsigned long, int, int, unsigned long *, unsigned int *, unsigned long *, unsigned int): block: [0,0,0], thread: [0,0,0] Assertion `roffset < device_key->next_addr` failed.

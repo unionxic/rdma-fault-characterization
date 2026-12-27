@@ -1,0 +1,140 @@
+diff --git a/src/include/c_api/nvshmemx_api.h b/src/include/c_api/nvshmemx_api.h
+index ae98876b..47bf954c 100644
+--- a/src/include/c_api/nvshmemx_api.h
++++ b/src/include/c_api/nvshmemx_api.h
+@@ -637,9 +637,9 @@ __device__ void nvshmemx_fence_warp(void);
+ __device__ void nvshmemx_fence_block(void);
+ 
+ // Quiet/Fence with qp
+-__device__ void nvshmemx_qp_quiet(int pe, nvshmemx_qp_handle_t *qp_handle, int num_qps);
+-__device__ void nvshmemx_qp_quiet_warp(int pe, nvshmemx_qp_handle_t *qp_handle, int num_qps);
+-__device__ void nvshmemx_qp_quiet_block(int pe, nvshmemx_qp_handle_t *qp_handle, int num_qps);
++__device__ int nvshmemx_qp_quiet(int pe, nvshmemx_qp_handle_t *qp_handle, int num_qps);
++__device__ int nvshmemx_qp_quiet_warp(int pe, nvshmemx_qp_handle_t *qp_handle, int num_qps);
++__device__ int nvshmemx_qp_quiet_block(int pe, nvshmemx_qp_handle_t *qp_handle, int num_qps);
+ 
+ __device__ void nvshmemx_qp_fence(int pe, nvshmemx_qp_handle_t *qp_handle, int num_qps);
+ __device__ void nvshmemx_qp_fence_warp(int pe, nvshmemx_qp_handle_t *qp_handle, int num_qps);
+diff --git a/src/include/device/nvshmemx_defines.h b/src/include/device/nvshmemx_defines.h
+index f626e910..c40c6662 100644
+--- a/src/include/device/nvshmemx_defines.h
++++ b/src/include/device/nvshmemx_defines.h
+@@ -876,19 +876,22 @@ NVSHMEMI_DEVICE_PREFIX NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemx_fence_block(v
+     nvshmemi_threadgroup_sync<NVSHMEMI_THREADGROUP_BLOCK>();
+ }
+ 
+-NVSHMEMI_DEVICE_PREFIX NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemx_qp_quiet(
++NVSHMEMI_DEVICE_PREFIX NVSHMEMI_DEVICE_ALWAYS_INLINE int nvshmemx_qp_quiet(
+     int pe, nvshmemx_qp_handle_t *qp_handle, int num_qps) {
+-    nvshmemi_quiet<NVSHMEMI_THREADGROUP_THREAD>(pe, qp_handle, num_qps);
++    return nvshmemi_quiet<NVSHMEMI_THREADGROUP_THREAD>(pe, qp_handle, num_qps);
+ }
+ 
+-NVSHMEMI_DEVICE_PREFIX NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemx_qp_quiet_warp(
++/* Only the thread that quieted a failed QP sees its status; the group takes any failure. */
++NVSHMEMI_DEVICE_PREFIX NVSHMEMI_DEVICE_ALWAYS_INLINE int nvshmemx_qp_quiet_warp(
+     int pe, nvshmemx_qp_handle_t *qp_handle, int num_qps) {
+-    nvshmemi_quiet<NVSHMEMI_THREADGROUP_WARP>(pe, qp_handle, num_qps);
++    int status = nvshmemi_quiet<NVSHMEMI_THREADGROUP_WARP>(pe, qp_handle, num_qps);
++    return __any_sync(0xffffffffu, status) ? NVSHMEMX_ERROR_INTERNAL : NVSHMEMX_SUCCESS;
+ }
+ 
+-NVSHMEMI_DEVICE_PREFIX NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemx_qp_quiet_block(
++NVSHMEMI_DEVICE_PREFIX NVSHMEMI_DEVICE_ALWAYS_INLINE int nvshmemx_qp_quiet_block(
+     int pe, nvshmemx_qp_handle_t *qp_handle, int num_qps) {
+-    nvshmemi_quiet<NVSHMEMI_THREADGROUP_BLOCK>(pe, qp_handle, num_qps);
++    int status = nvshmemi_quiet<NVSHMEMI_THREADGROUP_BLOCK>(pe, qp_handle, num_qps);
++    return __syncthreads_or(status) ? NVSHMEMX_ERROR_INTERNAL : NVSHMEMX_SUCCESS;
+ }
+ 
+ NVSHMEMI_DEVICE_PREFIX NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemx_qp_fence(
+diff --git a/src/include/non_abi/device/common/nvshmemi_common_device.cuh b/src/include/non_abi/device/common/nvshmemi_common_device.cuh
+index 59462846..8ad8301b 100644
+--- a/src/include/non_abi/device/common/nvshmemi_common_device.cuh
++++ b/src/include/non_abi/device/common/nvshmemi_common_device.cuh
+@@ -1355,10 +1355,11 @@ __device__ NVSHMEMI_DEVICE_ALWAYS_INLINE int nvshmemi_memcpy_tma_nbi(
+ 
+ /* qpair specific APIs */
+ template <threadgroup_t SCOPE>
+-__device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_quiet_impl(int pe,
+-                                                                  nvshmemx_qp_handle_t *qp_handle,
+-                                                                  int num_qps) {
++__device__ NVSHMEMI_DEVICE_ALWAYS_INLINE int nvshmemi_quiet_impl(int pe,
++                                                                 nvshmemx_qp_handle_t *qp_handle,
++                                                                 int num_qps) {
+     int myIdx = nvshmemi_thread_id_in_threadgroup<SCOPE>();
++    int status = NVSHMEMX_SUCCESS;
+ 
+ #if LE_HW_SW_REQUIREMENTS_MET && defined(NVSHMEM_CFT_HANDLES_SUPPORT)
+     /* Handle operations retain their SMEM completion barriers until quiet. */
+@@ -1374,7 +1375,7 @@ __device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_quiet_impl(int pe,
+ 
+     if (!nvshmemi_use_ldst_path()) {
+         /* Network path: Require membar.sys to ensure P2P store visibility. (use_membar = true). */
+-        nvshmemi_transfer_quiet<SCOPE>(true, pe, qp_handle, num_qps);
++        status = nvshmemi_transfer_quiet<SCOPE>(true, pe, qp_handle, num_qps);
+     } else {
+         /* __threadfence_system is required for P2P store visibility. */
+         if (!myIdx) {
+@@ -1382,41 +1383,43 @@ __device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_quiet_impl(int pe,
+         }
+         nvshmemi_threadgroup_sync<SCOPE>();
+     }
++    return status;
+ }
+ 
+ /* Keep CFT completion machinery out of callers on supported builds. Inline thread-scope quiet
+  * otherwise to avoid device function call overhead on latency-sensitive paths. */
+ #if LE_HW_SW_REQUIREMENTS_MET && defined(NVSHMEM_CFT_HANDLES_SUPPORT)
+-inline __device__ NVSHMEMI_NOINLINE void nvshmemi_quiet_thread(int pe,
+-                                                               nvshmemx_qp_handle_t *qp_handle,
+-                                                               int num_qps) {
++inline __device__ NVSHMEMI_NOINLINE int nvshmemi_quiet_thread(int pe,
++                                                              nvshmemx_qp_handle_t *qp_handle,
++                                                              int num_qps) {
+ #else
+-__device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_quiet_thread(int pe,
+-                                                                    nvshmemx_qp_handle_t *qp_handle,
+-                                                                    int num_qps) {
++__device__ NVSHMEMI_DEVICE_ALWAYS_INLINE int nvshmemi_quiet_thread(int pe,
++                                                                   nvshmemx_qp_handle_t *qp_handle,
++                                                                   int num_qps) {
+ #endif
+-    nvshmemi_quiet_impl<NVSHMEMI_THREADGROUP_THREAD>(pe, qp_handle, num_qps);
++    return nvshmemi_quiet_impl<NVSHMEMI_THREADGROUP_THREAD>(pe, qp_handle, num_qps);
+ }
+ 
+ template <threadgroup_t SCOPE>
+-__device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_quiet(int pe = NVSHMEMX_PE_ALL,
+-                                                             nvshmemx_qp_handle_t *qp_handle = NULL,
+-                                                             int num_qps = NVSHMEMX_QP_ALL) {
++__device__ NVSHMEMI_DEVICE_ALWAYS_INLINE int nvshmemi_quiet(int pe = NVSHMEMX_PE_ALL,
++                                                            nvshmemx_qp_handle_t *qp_handle = NULL,
++                                                            int num_qps = NVSHMEMX_QP_ALL) {
+     if constexpr (SCOPE == NVSHMEMI_THREADGROUP_THREAD) {
+-        nvshmemi_quiet_thread(pe, qp_handle, num_qps);
++        return nvshmemi_quiet_thread(pe, qp_handle, num_qps);
+     } else {
+-        nvshmemi_quiet_impl<SCOPE>(pe, qp_handle, num_qps);
++        return nvshmemi_quiet_impl<SCOPE>(pe, qp_handle, num_qps);
+     }
+ }
+ 
+-template __device__ void nvshmemi_quiet<NVSHMEMI_THREADGROUP_THREAD>(
+-    int pe, nvshmemx_qp_handle_t *qp_handle, int num_qps);
+-template __device__ void nvshmemi_quiet<NVSHMEMI_THREADGROUP_WARP>(int pe,
+-                                                                   nvshmemx_qp_handle_t *qp_handle,
+-                                                                   int num_qps);
+-template __device__ void nvshmemi_quiet<NVSHMEMI_THREADGROUP_BLOCK>(int pe,
++template __device__ int nvshmemi_quiet<NVSHMEMI_THREADGROUP_THREAD>(int pe,
+                                                                     nvshmemx_qp_handle_t *qp_handle,
+                                                                     int num_qps);
++template __device__ int nvshmemi_quiet<NVSHMEMI_THREADGROUP_WARP>(int pe,
++                                                                  nvshmemx_qp_handle_t *qp_handle,
++                                                                  int num_qps);
++template __device__ int nvshmemi_quiet<NVSHMEMI_THREADGROUP_BLOCK>(int pe,
++                                                                   nvshmemx_qp_handle_t *qp_handle,
++                                                                   int num_qps);
+ 
+ /*
+  * nvshmemi_flush - Wait until all source buffers used by preceding

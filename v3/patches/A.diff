@@ -1,0 +1,27 @@
+diff --git a/src/include/non_abi/device/pt-to-pt/gdaki_device.cuh b/src/include/non_abi/device/pt-to-pt/gdaki_device.cuh
+index 8a631e02..960ff707 100644
+--- a/src/include/non_abi/device/pt-to-pt/gdaki_device.cuh
++++ b/src/include/non_abi/device/pt-to-pt/gdaki_device.cuh
+@@ -2318,8 +2318,7 @@ __device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_gdaki_qp_quiet_impl(
+     if (num_qps == NVSHMEMX_QP_ALL || (qp_handle && qp_handle[0] == NVSHMEMX_QP_ALL)) {
+         nrcs = state->num_rc_per_pe * state->num_devices_initialized;
+         qp_handle = nullptr;
+-    } else if (num_qps == NVSHMEMX_QP_DEFAULT ||
+-               (qp_handle && qp_handle[0] == NVSHMEMX_QP_DEFAULT)) {
++    } else if (qp_handle ? qp_handle[0] == NVSHMEMX_QP_DEFAULT : num_qps == NVSHMEMX_QP_DEFAULT) {
+         nrcs = state->num_default_rc_per_pe * state->num_devices_initialized;
+         qp_handle = nullptr;
+     } else {
+diff --git a/src/include/non_abi/device/pt-to-pt/ibgda_device.cuh b/src/include/non_abi/device/pt-to-pt/ibgda_device.cuh
+index 3ba6b3f9..0fdf6d2c 100644
+--- a/src/include/non_abi/device/pt-to-pt/ibgda_device.cuh
++++ b/src/include/non_abi/device/pt-to-pt/ibgda_device.cuh
+@@ -3699,7 +3699,7 @@ __device__ NVSHMEMI_DEVICE_ALWAYS_INLINE void nvshmemi_ibgda_qp_quiet(
+             }
+         }
+         qp_handle = NULL;
+-    } else if (num_qps == NVSHMEMX_QP_DEFAULT || qp_handle && qp_handle[0] == NVSHMEMX_QP_DEFAULT) {
++    } else if (qp_handle ? qp_handle[0] == NVSHMEMX_QP_DEFAULT : num_qps == NVSHMEMX_QP_DEFAULT) {
+         nrcs = state->num_default_rc_per_pe * state->num_devices_initialized;
+         if (index_in_scope < scope_size) {
+             for (uint32_t i = index_in_scope; i < ndcis; i += scope_size) {

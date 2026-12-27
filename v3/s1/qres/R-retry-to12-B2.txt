@@ -1,0 +1,8 @@
+# run 1 bin=qpq_B2 args=R 20 pe0_rc=0 pe1_rc=0 lib=block-unit/nvshmem 
+LAUNCH wall_ms=1798349567408.6
+RETRY rounds=219150 fail_quiet_ms=3536.4 status=7 again_status=7 raw_op=0xd synd=0x15 vendor=0x81 last_ok_us=17.4 max_ok_us=28.7 kernel_ms=7754
+QPERR rank=1 round=1 qps=5 wall_ms=1798349571624.5
+# run 2 bin=qpq_B2 args=R 20 pe0_rc=0 pe1_rc=0 lib=block-unit/nvshmem 
+LAUNCH wall_ms=1798349598268.8
+RETRY rounds=217566 fail_quiet_ms=3575.5 status=7 again_status=7 raw_op=0xd synd=0x15 vendor=0x81 last_ok_us=18.4 max_ok_us=25.6 kernel_ms=7764
+QPERR rank=1 round=1 qps=5 wall_ms=1798349602455.6

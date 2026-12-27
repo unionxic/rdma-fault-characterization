@@ -1,0 +1,63 @@
+# run 1 bin=qpq_391 args=A 67108864 10 pe0_rc=0 pe1_rc=0 lib=base391 
+ITER e=1 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0xf
+ITER e=2 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=3 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=4 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=5 bytes=67108864 issue_us=10.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=6 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=7 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=8 bytes=67108864 issue_us=10.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=9 bytes=67108864 issue_us=10.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=10 bytes=67108864 issue_us=10.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+CHECK e=1 bad_words=0
+CHECK e=2 bad_words=0
+CHECK e=3 bad_words=0
+CHECK e=4 bad_words=0
+CHECK e=5 bad_words=0
+CHECK e=6 bad_words=0
+CHECK e=7 bad_words=0
+CHECK e=8 bad_words=0
+CHECK e=9 bad_words=0
+CHECK e=10 bad_words=0
+# run 2 bin=qpq_391 args=A 67108864 10 pe0_rc=0 pe1_rc=0 lib=base391 
+ITER e=1 bytes=67108864 issue_us=9.2 quiet_us=10.2 status=-1 tail_ok_after_quiet=0 raw_op=0xf
+ITER e=2 bytes=67108864 issue_us=10.2 quiet_us=8.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=3 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=4 bytes=67108864 issue_us=10.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=5 bytes=67108864 issue_us=10.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=6 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=7 bytes=67108864 issue_us=10.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=8 bytes=67108864 issue_us=10.2 quiet_us=8.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=9 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=10 bytes=67108864 issue_us=10.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+CHECK e=1 bad_words=0
+CHECK e=2 bad_words=0
+CHECK e=3 bad_words=0
+CHECK e=4 bad_words=0
+CHECK e=5 bad_words=0
+CHECK e=6 bad_words=0
+CHECK e=7 bad_words=0
+CHECK e=8 bad_words=0
+CHECK e=9 bad_words=0
+CHECK e=10 bad_words=0
+# run 3 bin=qpq_391 args=A 67108864 10 pe0_rc=0 pe1_rc=0 lib=base391 
+ITER e=1 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0xf
+ITER e=2 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=3 bytes=67108864 issue_us=10.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=4 bytes=67108864 issue_us=10.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=5 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=6 bytes=67108864 issue_us=9.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=7 bytes=67108864 issue_us=10.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=8 bytes=67108864 issue_us=10.2 quiet_us=8.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=9 bytes=67108864 issue_us=10.2 quiet_us=8.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+ITER e=10 bytes=67108864 issue_us=10.2 quiet_us=9.2 status=-1 tail_ok_after_quiet=0 raw_op=0
+CHECK e=1 bad_words=0
+CHECK e=2 bad_words=0
+CHECK e=3 bad_words=0
+CHECK e=4 bad_words=0
+CHECK e=5 bad_words=0
+CHECK e=6 bad_words=0
+CHECK e=7 bad_words=0
+CHECK e=8 bad_words=0
+CHECK e=9 bad_words=0
+CHECK e=10 bad_words=0
